@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: learninghub-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    networks:
+      - learninghub-network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: learninghub-backend
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    networks:
+      - learninghub-network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: learninghub-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - learninghub-network
+
+networks:
+  learninghub-network:
+    external: true
+
+volumes:
+  postgres_data:
