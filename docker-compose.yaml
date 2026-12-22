@@ -6,8 +6,6 @@ services:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
-    ports:
-      - "5432:5432"
     networks:
       - learninghub-network
     volumes:
@@ -31,8 +29,6 @@ services:
     
     env_file:
       - .env
-    ports:
-      - "8000:8000"
     networks:
       - learninghub-network
     healthcheck:
