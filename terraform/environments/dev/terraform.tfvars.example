@@ -1,0 +1,13 @@
+aws_region = "eu-west-3"
+
+ecr_repositories = {
+  "learninghub-frontend" = {
+    image_tag_mutability = "IMMUTABLE"
+    scan_on_push        = true
+  }
+
+  "learninghub-backend" = {
+    image_tag_mutability = "IMMUTABLE"
+    scan_on_push        = true
+  }
+}
