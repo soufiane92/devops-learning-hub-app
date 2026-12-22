@@ -21,16 +21,10 @@ venv/
 .coverage
 htmlcov/
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-
-# Environment variables
+# Environment
 .env
+.env.*
 
 # Build
 dist/
-build
+build/

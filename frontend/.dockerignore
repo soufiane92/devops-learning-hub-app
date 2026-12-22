@@ -1,5 +1,24 @@
-node_modules
-dist
-.git
-.vscode
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
 .env
+.env.*
+
+# Logs
+*.log
+
+# Tests
+coverage/
+
