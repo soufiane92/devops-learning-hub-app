@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: learninghub
+  labels:
+    app.kubernetes.io/name: learninghub
+    app.kubernetes.io/part-of: devops-learning-hub
+    environment: dev
